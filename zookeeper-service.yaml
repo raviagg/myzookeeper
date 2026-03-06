@@ -1,0 +1,12 @@
+# zookeeper-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: myzookeeper
+  namespace: myzookeeper
+spec:
+  selector:
+    app: myzookeeper
+  ports:
+    - port: 2181
+      targetPort: 2181
