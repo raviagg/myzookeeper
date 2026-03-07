@@ -10,5 +10,5 @@ spec:
     app: myzookeeper
   ports:
     - name: client
-    - port: 2181
+      port: 2181
       targetPort: 2181
