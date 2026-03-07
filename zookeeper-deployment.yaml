@@ -33,6 +33,8 @@ spec:
           value: "yes"
         - name: ZOOKEEPER_CLIENT_PORT
           value: "2181"
+        - name: ZOO_4LW_COMMANDS_WHITELIST
+          value: ruok,stat,mntr,srvr
         - name: ZOOKEEPER_SERVERS
           value: myzookeeper-0.myzookeeper:2888:3888;myzookeeper-1.myzookeeper:2888:3888;myzookeeper-2.myzookeeper:2888:3888
         volumeMounts:
