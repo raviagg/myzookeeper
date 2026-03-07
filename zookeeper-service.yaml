@@ -5,8 +5,10 @@ metadata:
   name: myzookeeper
   namespace: myzookeeper
 spec:
+  clusterIP: None	# Headless service
   selector:
     app: myzookeeper
   ports:
+    - name: client
     - port: 2181
       targetPort: 2181

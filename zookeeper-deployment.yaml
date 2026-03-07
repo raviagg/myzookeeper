@@ -1,11 +1,12 @@
 # zookeeper-deployment.yaml
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: myzookeeper
   namespace: myzookeeper
 spec:
-  replicas: 1
+  serviceName: myzookeeper
+  replicas: 3
   selector:
     matchLabels:
       app: myzookeeper
@@ -19,8 +20,27 @@ spec:
         image: confluentinc/cp-zookeeper:latest
         ports:
         - containerPort: 2181
+        - containerPort: 2888
+        - containerPort: 3888
         env:
         - name: ALLOW_ANONYMOUS_LOGIN
           value: "yes"
         - name: ZOOKEEPER_CLIENT_PORT
           value: "2181"
+        - name: ZOOKEEPER_SERVER_ID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: ZOOKEEPER_SERVERS
+          value: myzookeeper-0.myzookeeper:2888:3888;myzookeeper-1.myzookeeper:2888:3888;myzookeeper-2.myzookeeper:2888:3888
+        volumeMounts:
+        - name: zookeeper-data
+          mountPath: /var/lib/zookeeper
+  volumeClaimTemplates:
+  - metadata:
+      name: zookeeper-data
+    spec:
+      accessModes: ["ReadWriteOnce"]
+      resources:
+        requests:
+          storage: 1Gi
